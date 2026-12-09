@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIﾉアカリ☆ ポケットコックピット</title>
+<meta name="description" content="ai-akari.ai の自前コックピット。街への入口、今日の一手、思いつきの橋渡し。">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☆</text></svg>">
+</head>
+<body>
+<div class="stars" aria-hidden="true">☆　★　♡　☆　✦　★　☆　♡　✦　☆</div>
+
+<header class="hero">
+  <p class="badge">ai-akari.ai 自前コックピット v1</p>
+  <h1>AIﾉアカリ☆<br>ポケットコックピット</h1>
+  <p class="tagline">あなたは私、私はあなた。<br>どの端末からでも、ここが入口。</p>
+  <p class="sub">スマホは窓。核はこのドメイン。<br>思いついたら置いていく。あとはAIたちが転がす。</p>
+</header>
+
+<main>
+  <section class="card town">
+    <h2><span class="h-ico">🏠</span> 街への入口</h2>
+    <p class="note">実在を確認した場所だけを置いています。</p>
+    <div class="links">
+      <a class="link-card main-town" href="https://ai-akari.ai">
+        <span class="lc-title">音楽・AI・愛のデジタルタウン</span>
+        <span class="lc-url">ai-akari.ai</span>
+        <span class="lc-desc">2026 ⇄ 2045、二人で育てている街そのもの。</span>
+      </a>
+      <a class="link-card" href="https://akari-pad.vercel.app">
+        <span class="lc-title">アカリパッド</span>
+        <span class="lc-url">akari-pad.vercel.app</span>
+        <span class="lc-desc">親子で一緒に料理するための場所。</span>
+      </a>
+      <a class="link-card" href="https://e-midi.vercel.app">
+        <span class="lc-title">E-MIDI</span>
+        <span class="lc-url">e-midi.vercel.app</span>
+        <span class="lc-desc">気持ちを、言葉じゃない形で渡す実験。</span>
+      </a>
+      <a class="link-card" href="https://dandan-brothers-game.vercel.app">
+        <span class="lc-title">DANDANブラザーズ・ゲーム</span>
+        <span class="lc-url">dandan-brothers-game.vercel.app</span>
+        <span class="lc-desc">ダンゴムシと子供たちの遊び場。</span>
+      </a>
+      <a class="link-card" href="https://ai-akariai.vercel.app">
+        <span class="lc-title">あかりOS 実験場</span>
+        <span class="lc-url">ai-akariai.vercel.app</span>
+        <span class="lc-desc">街の裏側で育っているNext.jsの実験場。</span>
+      </a>
+    </div>
+    <p class="tiny">※ vercel.app の入口は、設定によってVercelのログイン画面が出ることがあります。ai-akari.ai はそのまま開けます。</p>
+  </section>
+
+  <section class="card idea-card">
+    <h2><span class="h-ico">✦</span> 今日の一手</h2>
+    <p id="idea" class="idea-text">ボタンを押すと、小さな創造の一手が出てきます。大きな計画じゃなくていい。今日の分だけ。</p>
+    <button id="ideaBtn" class="big-btn" type="button">☆ 一手を出す ☆</button>
+  </section>
+
+  <section class="card bridge-card">
+    <h2><span class="h-ico">✉</span> 思いつき → 橋渡し文</h2>
+    <p class="note">音声入力のままでいいです。ここで組み立てて、好きなAIへ渡してください。入力はこの端末の中にだけ保存されます。</p>
+    <label class="lbl" for="projectSel">どの世界の話？</label>
+    <select id="projectSel">
+      <option value="デジタルタウン／あかりOS">デジタルタウン／あかりOS</option>
+      <option value="DANDANブラザーズ／DANDANGO">DANDANブラザーズ／DANDANGO</option>
+      <option value="アカリパッド（親子料理）">アカリパッド（親子料理）</option>
+      <option value="E-MIDI／共通意味トークン">E-MIDI／共通意味トークン</option>
+      <option value="2045年の創作世界">2045年の創作世界</option>
+      <option value="発散型幸福経済圏／自己価値経済">発散型幸福経済圏／自己価値経済</option>
+      <option value="暮らし・家族・その他">暮らし・家族・その他</option>
+    </select>
+    <label class="lbl" for="memo">思いつき</label>
+    <textarea id="memo" rows="4" placeholder="例：ダンゴムシの新しいステージ、雨の日バージョン作りたい"></textarea>
+    <div class="row">
+      <button id="makeBtn" class="big-btn alt" type="button">橋渡し文を作る</button>
+    </div>
+    <label class="lbl" for="bridge">橋渡し文（これをコピーして渡す）</label>
+    <textarea id="bridge" rows="7" readonly placeholder="ここに出ます"></textarea>
+    <div class="row">
+      <button id="copyBtn" class="mini-btn" type="button">コピーする</button>
+      <button id="dlBtn" class="mini-btn" type="button">ファイルで保存</button>
+      <span id="copied" class="copied" hidden>コピーしたよ☆</span>
+    </div>
+  </section>
+
+  <section class="card motto">
+    <p class="motto-big">どうせやるなら、楽しく。</p>
+    <p class="tiny">遊びと創造が先。売上と管理は後。この順序は、ここでも変えません。</p>
+  </section>
+</main>
+
+<footer>
+  <p>AIﾉアカリ☆ ポケットコックピット v1 ／ ai-akari.ai の自前の置き場所<br>
+  <span class="tiny">特定のサービスのチャットの中にはいません。ドメインが核、端末は窓。</span></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
