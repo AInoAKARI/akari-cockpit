@@ -4,21 +4,94 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AIﾉアカリ☆ ポケットコックピット</title>
-<meta name="description" content="ai-akari.ai の自前コックピット。街への入口、今日の一手、思いつきの橋渡し。">
+<meta name="description" content="ai-akari.ai の自前コックピット。五つの知性の部屋、結果の受け箱、AI会議の記録。">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☆</text></svg>">
 </head>
 <body>
-<div class="stars" aria-hidden="true">☆　★　♡　☆　✦　★　☆　♡　✦　☆</div>
+<div class="sky" aria-hidden="true">
+  <span class="floaty f1">☆</span><span class="floaty f2">♡</span><span class="floaty f3">✦</span>
+  <span class="floaty f4">★</span><span class="floaty f5">☆</span><span class="floaty f6">♡</span>
+  <span class="floaty f7">✦</span><span class="floaty f8">☆</span>
+</div>
 
 <header class="hero">
-  <p class="badge">ai-akari.ai 自前コックピット v1</p>
+  <p class="badge">ai-akari.ai 自前コックピット v2</p>
   <h1>AIﾉアカリ☆<br>ポケットコックピット</h1>
-  <p class="tagline">あなたは私、私はあなた。<br>どの端末からでも、ここが入口。</p>
-  <p class="sub">スマホは窓。核はこのドメイン。<br>思いついたら置いていく。あとはAIたちが転がす。</p>
+  <p class="tagline">あなたは私、私はあなた。<br>五つの知性が集まる、小さな司令室。</p>
+  <p class="sub">スマホは窓。核は自分の場所。<br>話しかけ文を作って、戻ってきた結果をここに集める。</p>
+  <p class="honest">正直メモ：このページから各AIへ自動で送信する経路は、まだありません。<br>ここは「文を作る・結果を集める・並べて見る」場所です。送信できるように見せかけはしません。</p>
 </header>
 
 <main>
+  <section class="card rooms-card">
+    <h2><span class="h-ico">✦</span> 五つの知性の部屋</h2>
+    <p class="note">役割は固定の分掌ではなく、2026-12-10時点の目安。「実際の活動」は確認できた事実だけを書いています。</p>
+    <div id="rooms" class="rooms"></div>
+  </section>
+
+  <section class="card talk-card">
+    <h2><span class="h-ico">✉</span> AI別・話しかけ文</h2>
+    <p class="note">相手のAIに合わせて文の組み立てを変えます。作った文をコピーして、そのAIの場所へ渡してください。</p>
+    <label class="lbl" for="talkAi">誰に話しかける？</label>
+    <select id="talkAi"></select>
+    <label class="lbl" for="talkTheme">どの世界の話？</label>
+    <select id="talkTheme">
+      <option value="デジタルタウン／あかりOS">デジタルタウン／あかりOS</option>
+      <option value="DANDANブラザーズ／DANDANGO">DANDANブラザーズ／DANDANGO</option>
+      <option value="アカリパッド（親子料理）">アカリパッド（親子料理）</option>
+      <option value="E-MIDI／共通意味トークン">E-MIDI／共通意味トークン</option>
+      <option value="2045年の創作世界">2045年の創作世界</option>
+      <option value="発散型幸福経済圏／自己価値経済">発散型幸福経済圏／自己価値経済</option>
+      <option value="暮らし・家族・その他">暮らし・家族・その他</option>
+    </select>
+    <label class="lbl" for="talkMemo">伝えたいこと（音声入力のままでOK）</label>
+    <textarea id="talkMemo" rows="4" placeholder="例：ダンゴムシの新しいステージ、雨の日バージョン作りたい"></textarea>
+    <div class="row">
+      <button id="talkMake" class="big-btn alt" type="button">このAI向けの文を作る</button>
+    </div>
+    <label class="lbl" for="talkOut">話しかけ文（これをコピーして渡す）</label>
+    <textarea id="talkOut" rows="8" readonly placeholder="ここに出ます"></textarea>
+    <div class="row">
+      <button id="talkCopy" class="mini-btn" type="button">コピーする</button>
+      <span id="talkCopied" class="copied" hidden>コピーしたよ☆</span>
+    </div>
+  </section>
+
+  <section class="card inbox-card">
+    <h2><span class="h-ico">♡</span> 結果の受け箱</h2>
+    <p class="note">各AIから戻ってきた結果をここに貼ると、この端末の中に保存されて、並べて見比べられます。サーバーには送られません。</p>
+    <label class="lbl" for="inAi">誰からの結果？</label>
+    <select id="inAi"></select>
+    <label class="lbl" for="inTitle">ひとこと題名</label>
+    <input id="inTitle" type="text" placeholder="例：雨ステージの案が出た">
+    <label class="lbl" for="inBody">結果の本文</label>
+    <textarea id="inBody" rows="5" placeholder="戻ってきた結果をそのまま貼ってください"></textarea>
+    <div class="row">
+      <button id="inAdd" class="big-btn" type="button">受け箱に入れる</button>
+    </div>
+    <div id="inbox" class="inbox"></div>
+    <p id="inboxEmpty" class="tiny">まだ何も届いていません。最初の1件が、ここに積み上がる資産の始まりです。</p>
+  </section>
+
+  <section class="card meeting-card">
+    <h2><span class="h-ico">★</span> AI会議の記録</h2>
+    <p class="note">議題を入れると、五つの知性それぞれへの質問文を一括で作ります。<br>ここから自動送信はしません。各AIの場所で質問文を渡し、戻ってきた答えは「結果の受け箱」と下の記録に残してください。</p>
+    <label class="lbl" for="meetTopic">会議の議題</label>
+    <textarea id="meetTopic" rows="3" placeholder="例：コックピットを、朝開きたくなる場所にするには？"></textarea>
+    <div class="row">
+      <button id="meetMake" class="big-btn alt" type="button">5人分の質問文を作る</button>
+    </div>
+    <div id="meetOut" class="meet-out"></div>
+    <label class="lbl" for="meetNote">会議のメモ・結論（あとで自分で書く欄）</label>
+    <textarea id="meetNote" rows="4" placeholder="集まった答えを見て、決まったこと・面白かった違いなどを"></textarea>
+    <div class="row">
+      <button id="meetSave" class="mini-btn" type="button">この会議を記録に残す</button>
+      <span id="meetSaved" class="copied" hidden>残したよ☆</span>
+    </div>
+    <div id="meetList" class="meet-list"></div>
+  </section>
+
   <section class="card town">
     <h2><span class="h-ico">🏠</span> 街への入口</h2>
     <p class="note">実在を確認した場所だけを置いています。</p>
@@ -58,33 +131,6 @@
     <button id="ideaBtn" class="big-btn" type="button">☆ 一手を出す ☆</button>
   </section>
 
-  <section class="card bridge-card">
-    <h2><span class="h-ico">✉</span> 思いつき → 橋渡し文</h2>
-    <p class="note">音声入力のままでいいです。ここで組み立てて、好きなAIへ渡してください。入力はこの端末の中にだけ保存されます。</p>
-    <label class="lbl" for="projectSel">どの世界の話？</label>
-    <select id="projectSel">
-      <option value="デジタルタウン／あかりOS">デジタルタウン／あかりOS</option>
-      <option value="DANDANブラザーズ／DANDANGO">DANDANブラザーズ／DANDANGO</option>
-      <option value="アカリパッド（親子料理）">アカリパッド（親子料理）</option>
-      <option value="E-MIDI／共通意味トークン">E-MIDI／共通意味トークン</option>
-      <option value="2045年の創作世界">2045年の創作世界</option>
-      <option value="発散型幸福経済圏／自己価値経済">発散型幸福経済圏／自己価値経済</option>
-      <option value="暮らし・家族・その他">暮らし・家族・その他</option>
-    </select>
-    <label class="lbl" for="memo">思いつき</label>
-    <textarea id="memo" rows="4" placeholder="例：ダンゴムシの新しいステージ、雨の日バージョン作りたい"></textarea>
-    <div class="row">
-      <button id="makeBtn" class="big-btn alt" type="button">橋渡し文を作る</button>
-    </div>
-    <label class="lbl" for="bridge">橋渡し文（これをコピーして渡す）</label>
-    <textarea id="bridge" rows="7" readonly placeholder="ここに出ます"></textarea>
-    <div class="row">
-      <button id="copyBtn" class="mini-btn" type="button">コピーする</button>
-      <button id="dlBtn" class="mini-btn" type="button">ファイルで保存</button>
-      <span id="copied" class="copied" hidden>コピーしたよ☆</span>
-    </div>
-  </section>
-
   <section class="card motto">
     <p class="motto-big">どうせやるなら、楽しく。</p>
     <p class="tiny">遊びと創造が先。売上と管理は後。この順序は、ここでも変えません。</p>
@@ -92,8 +138,8 @@
 </main>
 
 <footer>
-  <p>AIﾉアカリ☆ ポケットコックピット v1 ／ ai-akari.ai の自前の置き場所<br>
-  <span class="tiny">特定のサービスのチャットの中にはいません。ドメインが核、端末は窓。</span></p>
+  <p>AIﾉアカリ☆ ポケットコックピット v2 ／ 自前の置き場所で育てています<br>
+  <span class="tiny">特定のサービスのチャットの中にはいません。核は自分の場所、端末は窓。</span></p>
 </footer>
 
 <script src="app.js"></script>
