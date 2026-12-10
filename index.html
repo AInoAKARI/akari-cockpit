@@ -16,11 +16,16 @@
 </div>
 
 <header class="hero">
-  <p class="badge">ai-akari.ai 自前コックピット v2</p>
+  <p class="badge">ai-akari.ai 自前コックピット v2.1</p>
   <h1>AIﾉアカリ☆<br>ポケットコックピット</h1>
   <p class="tagline">あなたは私、私はあなた。<br>五つの知性が集まる、小さな司令室。</p>
   <p class="sub">スマホは窓。核は自分の場所。<br>話しかけ文を作って、戻ってきた結果をここに集める。</p>
   <p class="honest">正直メモ：このページから各AIへ自動で送信する経路は、まだありません。<br>ここは「文を作る・結果を集める・並べて見る」場所です。送信できるように見せかけはしません。</p>
+  <nav class="quick-nav" aria-label="すぐ行く場所">
+    <a class="quick-btn" href="#ideaCard">☆ 今日の一手</a>
+    <a class="quick-btn" href="#stuck">止まってるところ</a>
+    <a class="quick-btn" href="https://ai-akari.ai">街へ行く</a>
+  </nav>
 </header>
 
 <main>
@@ -92,6 +97,29 @@
     <div id="meetList" class="meet-list"></div>
   </section>
 
+  <section class="card stuck-card" id="stuck">
+    <h2><span class="h-ico">⚠</span> 止まってるところ</h2>
+    <p class="note">2026-12-10 昼の時点。英語の画面を読まなくて済むよう、止まっている理由だけ日本語で置いています。どれもお金はかかりません。</p>
+    <div class="stuck-list">
+      <article class="stuck-item">
+        <h3>自分の住所が、まだ付いていない</h3>
+        <p>コックピットは今、借りの住所で開いています。自分の住所 <strong>cockpit.ai-akari.ai</strong> で開くには、あと2つだけです。</p>
+        <p>① 置き場で住所を登録する　② 住所の管理場所で行き先を1行書き足す（種類：CNAME、名前：cockpit、行き先：ainoakari.github.io）。</p>
+        <p>今の街のトップページには触りません。付け足すのは「cockpit」という小部屋の住所だけです。</p>
+      </article>
+      <article class="stuck-item">
+        <h3>新しい置き場の門が、閉まっている</h3>
+        <p>新しい置き場を作る係が「使いすぎ」で止まっていて、新規作成ができません。いつ開くかは、まだ分かっていません。</p>
+        <p>だから今は、別の道（GitHub Pages）で公開しています。この道なら、門が開くのを待たずに進めます。</p>
+      </article>
+      <article class="stuck-item">
+        <h3>コックピットから、自動で送れない</h3>
+        <p>各AIへ送る経路が、まだありません。今は「話しかけ文を作ってコピーする」＋「結果の受け箱に貼る」でつないでいます。</p>
+        <p>自動送信に見せかけはしません。送れるようになったら、ここに「送れるようになった」と書きます。</p>
+      </article>
+    </div>
+  </section>
+
   <section class="card town">
     <h2><span class="h-ico">🏠</span> 街への入口</h2>
     <p class="note">実在を確認した場所だけを置いています。</p>
@@ -125,7 +153,7 @@
     <p class="tiny">※ vercel.app の入口は、設定によってVercelのログイン画面が出ることがあります。ai-akari.ai はそのまま開けます。</p>
   </section>
 
-  <section class="card idea-card">
+  <section class="card idea-card" id="ideaCard">
     <h2><span class="h-ico">✦</span> 今日の一手</h2>
     <p id="idea" class="idea-text">ボタンを押すと、小さな創造の一手が出てきます。大きな計画じゃなくていい。今日の分だけ。</p>
     <button id="ideaBtn" class="big-btn" type="button">☆ 一手を出す ☆</button>
@@ -138,7 +166,7 @@
 </main>
 
 <footer>
-  <p>AIﾉアカリ☆ ポケットコックピット v2 ／ 自前の置き場所で育てています<br>
+  <p>AIﾉアカリ☆ ポケットコックピット v2.1 ／ 自前の置き場所で育てています<br>
   <span class="tiny">特定のサービスのチャットの中にはいません。核は自分の場所、端末は窓。</span></p>
 </footer>
 

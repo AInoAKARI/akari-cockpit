@@ -169,5 +169,23 @@ input[type="text"] {
 .meet-list { display: grid; gap: 10px; margin-top: 14px; }
 .meet-item { --ai-color: #b18ae0; }
 
+/* ===== v2.1 追加：すぐ行く場所／止まってるところ ===== */
+.quick-nav { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+.quick-btn {
+  display: inline-block; text-decoration: none;
+  background: #fff; color: #b3126f; border: 2px solid #ff8ac2; border-radius: 999px;
+  padding: 9px 16px; font-size: 14px; font-weight: bold;
+  box-shadow: 0 3px 0 #ffc7e3;
+}
+.quick-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #ffc7e3; }
+.stuck-list { display: grid; gap: 12px; }
+.stuck-item {
+  border: 2px solid #e3c8f7; border-left: 6px solid #b18ae0; border-radius: 16px;
+  background: #fbf8ff; padding: 12px 14px;
+}
+.stuck-item h3 { margin: 0 0 6px; font-size: 15.5px; color: #5b4390; }
+.stuck-item p { margin: 5px 0; font-size: 13.5px; line-height: 1.75; }
+.stuck-item strong { color: #b3126f; }
+
 .idea-text.pop { animation: popIn .35s ease; }
 @keyframes popIn { 0% { transform: scale(.96); } 60% { transform: scale(1.02); } 100% { transform: scale(1); } }
